@@ -26,8 +26,8 @@
 - **JSON** — config schema lives in `skill/templates/book_config.json.template` and `skill/templates/launch_config.json.template`.
 ## Runtime / dependencies
 - **stdlib only** for most scripts: `argparse`, `pathlib`, `json`, `re`, `subprocess`, `urllib.request`, `urllib.error`, `base64`, `tempfile`, `zipfile`, `shutil`, `datetime`, `time`, `os`, `sys`.
-- **Pillow (PIL)** — `Image, ImageDraw, ImageFont, ImageFilter` used in `compose_cover_wrap.py`, `make_bw_variants.py`, `build_visual_companion.py`, `build_social_pack.py`, `generate_chapter_images.py`.
-- **pypdf** — `PdfReader, PdfWriter` used in `skill/scripts/postprocess.py` (PDF metadata stamping) and `skill/scripts/epub_embed_images.py`.
+- **Pillow (PIL)** — `Image, ImageDraw, ImageFont, ImageFilter` used in `compose_cover_wrap.py`, `build_visual_companion.py`, `build_social_pack.py`.
+- **pypdf** — `PdfReader, PdfWriter` used in `skill/scripts/postprocess.py` (PDF metadata stamping).
 ## External CLI tools (shelled out via `subprocess`)
 - **pandoc** — markdown → HTML conversion in `skill/scripts/build_print_pdf.py` (line 162). Install: `brew install pandoc` or `apt-get install pandoc`.
 - **Chrome / Chromium (headless)** — HTML → PDF in `build_print_pdf.py`. Searches `/Applications/Google Chrome.app/...`, `/usr/bin/google-chrome`, `/usr/bin/chromium`, or `--chrome` / `$CHROME_BIN` override.

@@ -69,7 +69,7 @@ gsd-book-skill/
 ├── skill/                ← the installable Claude skill (this is what you symlink)
 │   ├── SKILL.md          ← runbook Claude loads when triggered
 │   ├── scripts/          ← Python toolkit (11 scripts + 1 shared loader)
-│   ├── templates/        ← prompt + config templates with {{PLACEHOLDERS}}
+│   ├── templates/        ← prompt + config templates with {PLACEHOLDERS}
 │   └── references/       ← methodology docs
 ├── examples/             ← (planned) generic walkthroughs
 └── ... README, LICENSE, CONTRIBUTING, etc.
@@ -85,7 +85,7 @@ The entire `skill/` folder is the installable unit. Symlink it to `~/.claude/ski
 
 | Script | Purpose |
 |--------|---------|
-| `generate_chapter_images.py` | OpenRouter Gemini 3 Pro Image generator with multi-ref support (`NO_REF_SLUGS`, `STRONG_REFS`, `CUSTOM_REFS`) |
+| `generate_chapter_images.py` | OpenRouter Gemini 3 Pro Image generator with multi-ref support (`has_protagonist`, `custom_refs`, `use_strong_refs` config keys; `--no-ref` CLI flag) |
 | `generate_front_cover.py` | Front cover with title text baked in |
 | `generate_back_cover.py` | Back cover with full blurb baked in |
 | `make_bw_variants.py` | Color → B&W variants for print interior (ImageMagick) |
@@ -147,7 +147,7 @@ pip install -r requirements.txt
 
 - **[pandoc](https://pandoc.org/installing.html)** — Markdown → HTML conversion (used by `build_print_pdf.py`)
 - **headless Chrome or Chromium** — HTML → PDF rendering (used by `build_print_pdf.py`). On macOS: `/Applications/Google Chrome.app/...`. On Linux: `chromium` or `google-chrome`.
-- **[ImageMagick 7+](https://imagemagick.org/script/download.php)** — provides the `magick` binary used by `compose_cover_wrap.py` for cover assembly.
+- **[ImageMagick 7+](https://imagemagick.org/script/download.php)** — provides the `magick` binary used by `make_bw_variants.py` to produce B&W chapter image variants for the print interior.
 - **[epubcheck](https://www.w3.org/publishing/epubcheck/)** — EPUB validator (`brew install epubcheck` on macOS).
 - **Node.js + `npx`** — required to invoke [`kdp-book-generator`](https://www.npmjs.com/package/kdp-book-generator), the separate Node CLI this skill orchestrates for EPUB packaging.
 
