@@ -95,6 +95,7 @@ The entire `skill/` folder is the installable unit. Symlink it to `~/.claude/ski
 | `build_print_pdf.py` | Pandoc → Chrome headless → PDF fallback for the print build |
 | `compose_cover_wrap.py` | Full paperback + hardcover wrap PDFs at KDP dimensions |
 | `build_social_pack.py` | 50+ social media graphics (PIL only, no API spend) |
+| `postprocess.py` | Stamp PDF metadata (title, author, subject, keywords) on built PDFs (pypdf) |
 
 **Templates** at `skill/templates/` — prompt templates (chapter image / cover / editorial / KDP listing) that you fill in for your book.
 

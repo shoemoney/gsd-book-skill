@@ -8,10 +8,15 @@ Thanks for your interest in contributing. This project went from "a thing one in
 git clone https://github.com/shoemoney/gsd-book-skill
 cd gsd-book-skill
 
-# (Once we have tests in CI)
-python3 -m pip install --user pytest ruff
-pytest tests/
+# Install runtime deps
+pip install -r requirements.txt
+
+# Smoke-check the scripts compile
+python3 -m py_compile skill/scripts/*.py
 ```
+
+There is no automated test suite yet — see [docs/TESTING.md](./docs/TESTING.md) for the
+manual smoke-test checklist and the planned `tests/` layout if you want to add tests.
 
 ## What we want help with
 
@@ -32,7 +37,7 @@ pytest tests/
 ## Issue / PR guidelines
 
 - One issue per topic.
-- For PRs: ensure tests pass (`pytest`) and lint is clean (`ruff check .`).
+- For PRs touching scripts: run `python3 -m py_compile skill/scripts/*.py` and verify `--help` still works for any script you changed. If you add tests, run them.
 - Squash before merge.
 - Reference the related issue number in commit messages.
 
@@ -48,7 +53,7 @@ When editing `skill/SKILL.md`:
 
 - Keep the YAML frontmatter's `description:` ≤ 1024 chars and SPECIFIC. This is what Claude uses to decide when to load the skill.
 - Use H2/H3 structure with short sections. Claude reads top-down; front-load the most important info.
-- Avoid example output that's tied to a specific real book. Use `{{PLACEHOLDERS}}` or fictional book names.
+- Avoid example output that's tied to a specific real book. Use `{PLACEHOLDERS}` or fictional book names.
 
 ## Code of Conduct
 
