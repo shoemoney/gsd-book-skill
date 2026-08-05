@@ -100,12 +100,10 @@ Cost: ~$0.14 x 4-8 cover regen attempts each = $1-$2.
 
 Goal: shippable EPUB, paperback PDF, and hardcover PDF.
 
-- [ ] Install kdp-book-generator if not already:
-      `npm install -g kdp-book-generator` (or use npx)
 - [ ] Build the markdown for COLOR (EPUB) output:
       `python3 build_book_md.py`
-- [ ] Run kdp-book-generator to produce EPUB:
-      `kdp-book-generator --format epub --input _build_book.md`
+- [ ] Run kdp-book-generator (local checkout at `/Users/shoemoney/Projects/kdp-book-generator`) to produce EPUB:
+      `node /Users/shoemoney/Projects/kdp-book-generator/dist/cli/index.js generate _build_book.md --format kindle --output dist/book.epub`
 - [ ] Embed chapter images into EPUB:
       `python3 epub_embed_images.py dist/book.epub`
 - [ ] Validate EPUB:

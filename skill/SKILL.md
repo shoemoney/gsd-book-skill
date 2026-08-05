@@ -9,7 +9,7 @@ End-to-end runbook for taking a finished manuscript through an Amazon KDP launch
 
 > **Built on Get Shit Done (GSD)** by [TÂCHES](https://github.com/gsd-build) — https://github.com/gsd-build/get-shit-done. This skill assumes GSD's `/gsd-*` slash commands and `.planning/` artifact structure are available. If they aren't, install GSD first: `npx get-shit-done-cc@latest`. The framework architecture, parallel subagent dispatch, atomic-commit guarantees, and five-command workflow loop all come from GSD. This skill is a domain-specific extension that plugs into them.
 
-This skill ORCHESTRATES — it does the editorial polish, the AI image generation, the cover production, the launch-collateral packaging. It does NOT itself build the EPUB / PDF. For that it shells out to the [`kdp-book-generator`](https://www.npmjs.com/package/kdp-book-generator) Node CLI (which the user has installed at `~/.claude/skills/kdp-book-generator/`).
+This skill ORCHESTRATES — it does the editorial polish, the AI image generation, the cover production, the launch-collateral packaging. It does NOT itself build the EPUB / PDF. For that it shells out to the [`kdp-book-generator`](https://www.npmjs.com/package/kdp-book-generator) Node CLI (which the user has a local checkout of at `/Users/shoemoney/Projects/kdp-book-generator/`).
 
 ---
 
@@ -92,7 +92,7 @@ brew install pandoc imagemagick epubcheck
 
 **Other tools:**
 - **Google Chrome / Chromium** — `build_print_pdf.py` shells out to headless Chrome to render the print PDF. The skill defaults to the macOS Chrome path; override with `--chrome` or `$CHROME_BIN`.
-- **kdp-book-generator (Node)** — installed at `~/.claude/skills/kdp-book-generator/`. The skill shells out to it for the actual EPUB build.
+- **kdp-book-generator (Node)** — local checkout at `/Users/shoemoney/Projects/kdp-book-generator/`. The skill shells out to it for the actual EPUB build.
 
 ---
 
@@ -221,10 +221,10 @@ Goal: shippable EPUB + paperback PDF + hardcover PDF.
 
 2. **Run kdp-book-generator** (the separate Node CLI) for EPUB:
    ```bash
-   cd ~/.claude/skills/kdp-book-generator
-   node dist/index.js --format epub --input /path/to/_build_book.md --output /path/to/dist/book.epub
+   cd /Users/shoemoney/Projects/kdp-book-generator
+   node dist/cli/index.js generate /path/to/_build_book.md --format kindle --output /path/to/dist/book.epub
    ```
-   (Or use the published `kdp-book-generator` npm package if installed globally.)
+   (`--format kindle` is what actually produces an EPUB — see `node dist/cli/index.js generate --help` for the rest of the flags.)
 
 3. **Embed chapter images into the EPUB** (kdp-book-generator references them but doesn't bundle):
    ```bash
@@ -394,7 +394,7 @@ python3 ~/.claude/skills/kdp-book-launch/scripts/compose_cover_wrap.py --page-co
 
 # Phase 4 - build & compile
 python3 ~/.claude/skills/kdp-book-launch/scripts/build_book_md.py
-node ~/.claude/skills/kdp-book-generator/dist/index.js --format epub --input _build_book.md --output dist/book.epub
+node /Users/shoemoney/Projects/kdp-book-generator/dist/cli/index.js generate _build_book.md --format kindle --output dist/book.epub
 python3 ~/.claude/skills/kdp-book-launch/scripts/epub_embed_images.py dist/book.epub
 epubcheck dist/book.epub
 python3 ~/.claude/skills/kdp-book-launch/scripts/build_book_md.py --print
